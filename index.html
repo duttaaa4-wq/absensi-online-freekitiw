@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153b78"><title>Absensi Online Freekitiw</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--blue:#2457d6;--navy:#14213d;--bg:#f3f6fc;--line:#e4eaf4;--muted:#74819a;--green:#13865d;--red:#c43f50}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,Arial;color:#17233d}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+#loginPage{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(420px,.92fr);background:#f6f8fc;overflow:hidden}
+.login-hero{position:relative;min-height:100vh;background:linear-gradient(180deg,#071a30aa 0%,#071a30a8 54%,#071a30ef 100%),url('office-hero.jpg') center/cover no-repeat;color:white;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(28px,5vw,76px)}
+.hero-brand{position:absolute;top:36px;left:clamp(28px,5vw,76px);font-weight:800;font-size:18px;letter-spacing:.2px}.hero-copy h1{font-size:clamp(32px,4vw,54px);line-height:1.08;margin:12px 0 16px;max-width:560px}.hero-copy{max-width:600px}.hero-eyebrow{font-size:11px;letter-spacing:2.5px;font-weight:800;color:#bcd8ff}.hero-copy h1{font-size:clamp(32px,4vw,54px);line-height:1.08;margin:12px 0 16px;max-width:560px}.hero-copy p{font-size:15px;line-height:1.7;color:#e3edf8;max-width:490px}.hero-points{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px;font-size:12px;color:#eef5ff}.hero-points span{display:flex;align-items:center;gap:8px}.hero-points i{font-style:normal;background:#ffffff20;border:1px solid #ffffff55;border-radius:10px;padding:8px}
+.login-side{display:grid;place-items:center;padding:clamp(24px,5vw,70px);background:radial-gradient(circle at 100% 0,#e8f0ff 0,transparent 34%),#f8faff}.login-card{background:#fff;width:min(100%,460px);padding:clamp(24px,3vw,38px);border:1px solid #e6ebf3;border-radius:22px;box-shadow:0 18px 55px #19345b12}.brand{text-align:left;margin-bottom:24px}.brand b{font-size:26px;color:var(--navy);letter-spacing:-.7px}.brand p,.muted,.sub{color:var(--muted);font-size:13px;line-height:1.6}.brand p{margin:6px 0}.login-heading{font-size:22px;margin:20px 0 4px;color:#14213d}.tabs{display:grid;grid-template-columns:1fr 1fr;background:#f0f4fa;padding:4px;border-radius:12px;margin:22px 0 18px}.tabs button{border:0;border-radius:9px;padding:12px;background:transparent;font-weight:700;color:#52617c}.tabs button.active{background:#173f70;color:white;box-shadow:0 4px 12px #173f7028}
+.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #dce3ef;border-radius:11px;background:#fbfcff}
+.primary,.secondary,.danger{border:0;border-radius:11px;padding:12px 15px;font-weight:750}.primary{background:var(--blue);color:white;width:100%}.secondary{background:#eaf0ff;color:var(--blue)}.danger{background:#ffedf0;color:var(--red)}
+#app{max-width:560px;margin:auto;min-height:100vh;padding-bottom:84px}
+.app-office-banner{height:150px;position:relative;overflow:hidden;background:linear-gradient(90deg,#071a30d9,#071a3066),url('office-hero.jpg') center 48%/cover no-repeat;color:white;display:flex;align-items:flex-end;padding:18px 20px}
+.app-office-banner:after{content:"";position:absolute;inset:0;border-bottom:3px solid #2457d6}
+.app-office-banner div{position:relative;z-index:1}
+.app-office-banner strong{display:block;font-size:19px;letter-spacing:.4px;text-shadow:0 2px 12px #071a30}
+.app-office-banner small{display:block;margin-top:4px;color:#e4efff;font-size:10px;letter-spacing:1.8px;font-weight:750}
+.topbar{position:sticky;top:0;background:white;padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;z-index:3}.topbar b{font-size:17px}.topbar small{display:block;color:var(--muted);font-size:10px}.tag{font-size:10px;background:#edf2ff;color:var(--blue);padding:6px 9px;border-radius:20px;font-weight:800}
+main{padding:18px}.hello h2{margin:3px 0}.hello p{margin:4px 0;color:var(--muted);font-size:13px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 4px 14px #14213d08}.card h3{margin:0 0 12px;font-size:15px}.clock{text-align:center;font-size:30px;font-weight:800;margin:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#f3f6fc;border-radius:12px;padding:12px}.stat-link{border:0;text-align:left;color:inherit;cursor:pointer;font:inherit}.stat-link:active{transform:scale(.99)}.stat-link small{display:block;color:var(--blue);font-size:11px;font-weight:750;margin-top:6px}.stat b{display:block;font-size:22px}.stat span,.note{font-size:12px;color:var(--muted)}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.row:last-child{border:0}.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#e7f7ef;color:var(--green);font-weight:750}.pill.wait{background:#fff5df;color:#996900}.pill.no{background:#ffedf0;color:var(--red)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px max(9px,env(safe-area-inset-bottom));z-index:4}.nav button{border:0;background:none;color:#8792a7;font-size:10px;padding:5px}.nav button span{display:block;font-size:18px}.nav button.active{color:var(--blue);font-weight:800}
+.modal{position:fixed;inset:0;background:#07152c99;display:grid;place-items:end center;z-index:8}.sheet{background:white;width:min(100%,560px);border-radius:20px 20px 0 0;padding:20px;max-height:92vh;overflow:auto}.sheet video,.sheet img{width:100%;max-height:280px;object-fit:cover;border-radius:12px;background:#111}.error{color:var(--red);font-size:12px;white-space:pre-wrap}.success{color:var(--green);font-size:12px}.table{overflow:auto;font-size:12px}.table table{border-collapse:collapse;width:100%}.table td,.table th{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+@media(max-width:820px){#loginPage{grid-template-columns:1fr}.login-hero{min-height:270px;padding:28px 24px 24px}.hero-brand{top:22px;left:24px}.hero-copy h1{font-size:30px;max-width:440px;margin:8px 0}.hero-copy p{font-size:13px;margin:6px 0}.hero-points{gap:12px;margin-top:14px}.login-side{padding:22px 16px 32px}.login-card{max-width:520px}}
+@media(min-width:821px){body{padding:0}#app{border-radius:0;max-width:100%;box-shadow:none}}
+
+/* Corporate motion system */
+@keyframes pageEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardEnter{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes softPulse{0%,100%{box-shadow:0 0 0 0 #2457d620}50%{box-shadow:0 0 0 7px #2457d600}}
+@keyframes shimmer{0%{background-position:120% 0}100%{background-position:-120% 0}}
+#content{animation:pageEnter .42s cubic-bezier(.2,.75,.25,1) both}
+#content h2{letter-spacing:-.6px;animation:pageEnter .45s ease both}
+#content .card{animation:cardEnter .48s cubic-bezier(.2,.75,.25,1) both}
+#content .card:nth-of-type(2){animation-delay:.06s}
+#content .card:nth-of-type(3){animation-delay:.12s}
+#content .card:nth-of-type(4){animation-delay:.18s}
+button,.stat,.row,.nav button{transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease}
+button:not(:disabled):hover{filter:brightness(1.035);transform:translateY(-1px)}
+button:not(:disabled):active{transform:scale(.98)}
+.stat-link{width:100%;min-height:104px;position:relative;overflow:hidden}
+.stat-link:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffffa0 50%,transparent 65%);background-size:220% 100%;opacity:0;pointer-events:none}
+.stat-link:hover:after{opacity:1;animation:shimmer .8s ease}
+.row:hover{background:#f8faff}
+.nav button.active span{animation:softPulse 1.8s ease infinite}
+.login-hero{animation:heroReveal .9s ease both}
+.login-card{animation:pageEnter .65s cubic-bezier(.2,.75,.25,1) both}
+@keyframes heroReveal{from{opacity:.35;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+
+/* Login hero: simplified, balanced corporate banner */
+.login-hero{justify-content:flex-end;min-height:100vh}
+.hero-brand{font-size:17px;letter-spacing:1.1px}
+.hero-copy{max-width:620px}
+.hero-copy h1{font-size:clamp(34px,4.4vw,58px);line-height:1.08;letter-spacing:-1.5px;margin:0;max-width:520px;text-shadow:0 3px 18px #06172c55}
+@media(max-width:820px){
+ #loginPage{display:block}
+ .login-hero{min-height:220px;height:220px;padding:24px 24px 26px;background-position:center 42%}
+ .hero-brand{top:24px;left:24px;font-size:14px;letter-spacing:1px}
+ .hero-copy{max-width:100%}
+ .hero-copy h1{font-size:29px;line-height:1.12;letter-spacing:-.6px;margin:0;max-width:330px}
+ .login-side{padding:20px 14px 32px}
+ .login-card{padding:25px 22px;border-radius:22px}
+}
+
+</style></head>
+<body>
+<section id="loginPage">
+ <div class="login-hero">
+  <div class="hero-brand">ABSENSI ONLINE FREEKTIW</div>
+  <div class="hero-copy"><h1>Presensi Digital Karyawan</h1></div>
+ </div>
+ <div class="login-side"><div class="login-card">
+  <div class="brand"><b>Selamat Datang</b><p>Masuk ke sistem Absensi Online Freekitiw untuk melanjutkan.</p></div>
+  <div class="tabs"><button id="empTab" class="active" type="button" onclick="setRole('employee')">Karyawan</button><button id="admTab" type="button" onclick="setRole('admin')">Admin</button></div>
+  <h3 class="login-heading" id="loginTitle">Login Karyawan</h3><p class="sub" id="loginSub">Masuk dengan email dan password dari admin.</p>
+  <form id="loginForm"><div class="field"><label>ALAMAT EMAIL</label><input id="email" type="email" autocomplete="username" required placeholder="nama@kantor.com"></div><div class="field"><label>KATA SANDI</label><input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi"></div><button class="primary" id="loginBtn">Masuk ke Sistem</button></form>
+  <p id="loginMsg" class="error"></p><p class="note">Gunakan akun yang telah dibuat oleh administrator. Akses sistem tercatat secara aman.</p>
+  <div class="note" style="text-align:center;border-top:1px solid var(--line);padding-top:16px;margin-top:20px">Absensi Online Freekitiw · Sistem Kehadiran Karyawan</div>
+ </div></div>
+</section>
+<div id="app" class="hidden"><section class="app-office-banner"><div><strong>ABSENSI ONLINE FREEKTIW</strong><small>SISTEM KEHADIRAN DIGITAL</small></div></section><header class="topbar"><div><b>Absensi Online Freekitiw</b><small id="subtitle">SISTEM KEHADIRAN</small></div><span id="roleTag" class="tag"></span></header><main id="content"></main><nav id="nav" class="nav"></nav></div>
+<div id="modal" class="modal hidden"><div class="sheet" id="sheet"></div></div>
+<script>
+const SUPABASE_URL="https://cwjdjlanfksribrcutsu.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_PSvJthdJXiSDalRi5JFSYA_MoSmUKA6";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=s=>document.querySelector(s);let chosenRole="employee",authUser=null,profile=null,office=null,records=[],requests=[],employeeCount=0,employeeProfiles=[],profileDirectory={},newAccountExports=[],stream=null,photoBlob=null,loc=null,page="";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date().toLocaleDateString("en-CA");
+const dateLabel=()=>new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"});
+const timeLabel=x=>new Date(x).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+function setRole(r){chosenRole=r;$("#empTab").classList.toggle("active",r==="employee");$("#admTab").classList.toggle("active",r==="admin");$("#loginTitle").textContent=r==="admin"?"Login Admin":"Login Karyawan";$("#loginSub").textContent=r==="admin"?"Masuk untuk mengelola kantor dan karyawan.":"Masuk dengan akun yang dibuat oleh admin."}
+$("#loginForm").addEventListener("submit",async e=>{e.preventDefault();$("#loginMsg").textContent="Memeriksa akun...";$("#loginBtn").disabled=true;try{const {data,error}=await sb.auth.signInWithPassword({email:$("#email").value.trim(),password:$("#password").value});if(error)throw error;authUser=data.user;const {data:p,error:pe}=await sb.from("profiles").select("*").eq("id",authUser.id).single();if(pe)throw pe;if(!p)throw new Error("Profil akun belum dibuat. Hubungi admin.");if(p.role==="employee"&&p.is_active===false){await sb.auth.signOut();throw new Error("Akun kamu sedang dinonaktifkan. Hubungi administrator.");}if((chosenRole==="admin")!==(p.role==="admin")){await sb.auth.signOut();throw new Error("Jenis portal tidak sesuai dengan role akun ini.");}profile=p;await loadData();startApp()}catch(err){$("#loginMsg").textContent=err.message||"Login gagal."}finally{$("#loginBtn").disabled=false}});
+async function loadData(){
+  const [o,a,q,e,ep,pd]=await Promise.all([
+    sb.from("office_settings").select("*").limit(1).maybeSingle(),
+    sb.from("attendance").select("*").order("created_at",{ascending:false}).limit(300),
+    sb.from("requests").select("*").order("created_at",{ascending:false}).limit(300),
+    profile?.role==="admin"
+      ? sb.from("profiles").select("id",{count:"exact",head:true}).eq("role","employee")
+      : Promise.resolve({count:null,error:null}),
+    profile?.role==="admin"
+      ? sb.from("profiles").select("id,full_name,email,position,role,is_active").eq("role","employee").order("full_name")
+      : Promise.resolve({data:[],error:null}),
+    profile?.role==="admin"
+      ? sb.from("profiles").select("id,full_name,email,position,role")
+      : sb.from("profiles").select("id,full_name,email,position,role").eq("id",authUser.id)
+  ]);
+  if(o.error)throw o.error;
+  if(a.error)throw a.error;
+  if(q.error)throw q.error;
+  if(e.error)throw e.error;
+  if(ep.error)throw ep.error;
+  if(pd.error)throw pd.error;
+  office=o.data;
+  records=a.data||[];
+  requests=q.data||[];
+  if(profile?.role==="admin"){ employeeCount=e.count??0; employeeProfiles=ep.data||[]; }
+  const directoryRows=pd.data||[];
+  if(profile && !directoryRows.some(x=>x.id===profile.id)) directoryRows.push(profile);
+  profileDirectory=Object.fromEntries(directoryRows.map(x=>[x.id,x]));
+}
+function startApp(){$("#loginPage").classList.add("hidden");$("#app").classList.remove("hidden");$("#roleTag").textContent=profile.role==="admin"?"ADMIN":"KARYAWAN";$("#subtitle").textContent=profile.role==="admin"?"PANEL ADMINISTRATOR":"SISTEM KEHADIRAN";buildNav();render(profile.role==="admin"?"dashboard":"home")}
+function buildNav(){let items=profile.role==="admin"?[["dashboard","▦","Ringkasan"],["employees","♙","Karyawan"],["office","⌖","Lokasi"],["records","▤","Presensi"],["requests","✓","Pengajuan"]]:[["home","⌂","Beranda"],["history","◷","Riwayat"],["requests","▣","Pengajuan"],["profile","♙","Profil"]];$("#nav").innerHTML=items.map(x=>`<button data-page="${x[0]}"><span>${x[1]}</span>${x[2]}</button>`).join("")+`<button onclick="logout()"><span>↪</span>Keluar</button>`;$("#nav").querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>render(b.dataset.page))}
+async function refresh(){await loadData();render(page)}
+function render(p){page=p;$("#nav").querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));let c=$("#content");
+if(p==="home"){let mine=records.filter(x=>x.user_id===authUser.id&&new Date(x.created_at).toLocaleDateString("en-CA")===today());let inRec=mine.some(x=>x.kind==="Masuk"),outRec=mine.some(x=>x.kind==="Pulang");c.innerHTML=`<section><h2>WELCOME BUDAK, ${esc(profile.full_name)} </h2><p class="note">${dateLabel()}</p></section><section class="card"><h3>Status presensi hari ini</h3><div class="clock" id="clock"></div><p>${inRec?"Sudah presensi masuk":"Belum presensi masuk"}${outRec?" • Sudah pulang":""}</p><div class="grid"><button class="primary" ${inRec?"disabled":""} onclick="openAttendance('Masuk')">Presensi Masuk</button><button class="secondary" ${!inRec||outRec?"disabled":""} onclick="openAttendance('Pulang')">Presensi Pulang</button></div></section><section class="card"><h3>Lokasi kantor</h3><b>${esc(office?.office_name||"Belum diatur")}</b><p class="note">Radius presensi ${office?.radius_m??"-"} meter</p></section><section class="card"><h3>Presensi terbaru</h3>${mine.length?mine.map(recordRow).join(""):"<p class='note'>Belum ada presensi hari ini.</p>"}</section>`;tick()}
+if(p==="history"){let mine=records.filter(x=>x.user_id===authUser.id);c.innerHTML=`<h2>Riwayat Presensi</h2><section class="card">${mine.length?mine.map(recordRow).join(""):"<p class='note'>Belum ada data presensi.</p>"}</section>`}
+if(p==="dashboard"){let t=records.filter(x=>new Date(x.created_at).toLocaleDateString("en-CA")===today());c.innerHTML=`<h2>Dashboard Admin</h2><p class="note">${dateLabel()}</p><section class="card"><div class="stats"><button class="stat stat-link" type="button" onclick="render('employees')"><b>${employeeCount}</b><span>Karyawan tercatat</span><small>Lihat daftar karyawan →</small></button><div class="stat"><b>${t.filter(x=>x.kind==="Masuk").length}</b><span>Masuk hari ini</span></div><div class="stat"><b>${t.filter(x=>x.kind==="Pulang").length}</b><span>Pulang hari ini</span></div><div class="stat"><b>${requests.filter(x=>x.status==="Menunggu").length}</b><span>Pengajuan menunggu</span></div></div></section><section class="card"><h3>Pengaturan kantor</h3><p>${esc(office?.office_name||"Belum diatur")} • Radius ${office?.radius_m??"-"} m</p><button class="secondary" onclick="render('office')">Atur lokasi kantor</button></section>`}
+if(p==="employees"){
+const activeEmployees=employeeProfiles.filter(x=>x.is_active!==false);
+const inactiveEmployees=employeeProfiles.filter(x=>x.is_active===false);
+const employeeTable=(rows,isActive)=>rows.length?`<div class="table"><table><thead><tr><th>Nama Karyawan</th><th>Email Login</th><th>Jabatan</th><th>Aksi</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.full_name||"-")}</b></td><td>${esc(x.email||"-")}</td><td>${esc(x.position||"Karyawan")}</td><td><button class="secondary" type="button" onclick="resetEmployeePassword('${x.id}')">Reset sandi</button><button class="${isActive?"danger":"primary"}" style="margin-top:6px" type="button" onclick="setEmployeeActive('${x.id}',${isActive?"false":"true"})">${isActive?"Nonaktifkan":"Aktifkan"}</button>${!isActive?`<button class="danger" style="margin-top:6px;width:100%" type="button" onclick="deleteEmployeePermanently('${x.id}')">Hapus</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<p class="note">${isActive?"Belum ada karyawan aktif.":"Belum ada karyawan nonaktif."}</p>`;
+c.innerHTML=`<h2>Data Karyawan</h2>
+<section class="card"><h3>Karyawan Aktif (${activeEmployees.length})</h3><p class="note">Karyawan yang masih dapat menggunakan akun presensi.</p>${employeeTable(activeEmployees,true)}</section>
+<section class="card"><h3>Karyawan Nonaktif (${inactiveEmployees.length})</h3><p class="note">Akun dinonaktifkan. Tekan Hapus untuk menghapus akun dan seluruh jejak datanya secara permanen.</p>${employeeTable(inactiveEmployees,false)}</section>
+<section class="card"><h3>Buat akun karyawan</h3><p class="note">Password sementara dibuat otomatis oleh sistem. Data login bisa diekspor ke Excel setelah akun berhasil dibuat.</p><form id="employeeForm"><div class="field"><label>NAMA LENGKAP</label><input id="empName" required></div><div class="field"><label>EMAIL LOGIN</label><input id="empEmail" type="email" required></div><div class="field"><label>JABATAN</label><input id="empPosition" value="Karyawan" required></div><button class="primary">Buat akun + Password Otomatis</button><p id="empMsg" class="note"></p></form></section>
+<section class="card"><h3>Ekspor data akun baru (${newAccountExports.length})</h3><p class="note">Berisi akun yang dibuat selama halaman ini masih terbuka. Unduh segera setelah akun berhasil dibuat.</p><button class="secondary" style="width:100%" onclick="exportNewAccounts()" ${newAccountExports.length?"":"disabled"}>Unduh Excel Data Login (.xlsx)</button><p class="note">Jangan bagikan password ke grup umum. Kirim password secara pribadi ke pemilik akun.</p></section>`;
+$("#employeeForm").onsubmit=createEmployee
+}
+if(p==="office"){c.innerHTML=`<h2>Pengaturan Lokasi Kantor</h2><section class="card"><form id="officeForm"><div class="field"><label>NAMA KANTOR</label><input id="officeName" value="${esc(office?.office_name||"")}" required></div><div class="field"><label>LATITUDE</label><input id="lat" type="number" step="any" value="${office?.latitude??""}" required></div><div class="field"><label>LONGITUDE</label><input id="lng" type="number" step="any" value="${office?.longitude??""}" required></div><div class="field"><label>RADIUS (METER)</label><input id="radius" type="number" min="20" max="2000" value="${office?.radius_m??100}" required></div><button type="button" class="secondary" onclick="useCurrentLocation()">Gunakan GPS tablet</button> <button class="primary" style="margin-top:12px">Simpan lokasi kantor</button><p id="officeMsg" class="note"></p></form></section>`;$("#officeForm").onsubmit=saveOffice}
+if(p==="records"){c.innerHTML=`<h2>Data Presensi</h2><section class="card"><button class="secondary" onclick="downloadCSV()">Unduh CSV</button><div class="table"><table><thead><tr><th>Waktu</th><th>Nama Karyawan</th><th>Jabatan</th><th>Jenis</th><th>Jarak</th></tr></thead><tbody>${records.map(x=>`<tr><td>${new Date(x.created_at).toLocaleString("id-ID")}</td><td><b>${esc(profileDirectory[x.user_id]?.full_name||"Nama belum tersedia")}</b><div class="note">${esc(profileDirectory[x.user_id]?.email||"")}</div></td><td>${esc(profileDirectory[x.user_id]?.position||"Karyawan")}</td><td>${esc(x.kind)}</td><td>${x.distance_m} m</td></tr>`).join("")}</tbody></table></div></section>`}
+if(p==="requests"){let mine=profile.role==="admin"?requests:requests.filter(x=>x.user_id===authUser.id);c.innerHTML=`<h2>${profile.role==="admin"?"Persetujuan Pengajuan":"Pengajuan Izin / Cuti / Lembur"}</h2>${profile.role==="employee"?`<section class="card"><form id="requestForm"><div class="field"><label>JENIS</label><select id="reqKind"><option>Izin</option><option>Sakit</option><option>Cuti</option><option>Lembur</option></select></div><div class="field"><label>TANGGAL</label><input id="reqDate" type="date" required value="${today()}"></div><div class="field"><label>KETERANGAN</label><textarea id="reqDesc" required rows="3"></textarea></div><button class="primary">Kirim pengajuan</button></form></section>`:""}<section class="card">${mine.map(x=>`<div class="row"><div><b>${esc(x.kind)} • ${esc(x.request_date)}</b><div class="note">${esc(x.description)}</div><small>${esc(profileDirectory[x.user_id]?.full_name||"Karyawan")}${profileDirectory[x.user_id]?.email?" · "+esc(profileDirectory[x.user_id].email):""}</small></div><div>${status(x.status)}${profile.role==="admin"&&x.status==="Menunggu"?`<p><button class="secondary" onclick="decide('${x.id}','Disetujui')">Setujui</button> <button class="danger" onclick="decide('${x.id}','Ditolak')">Tolak</button></p>`:""}</div></div>`).join("")||"<p class='note'>Belum ada pengajuan.</p>"}</section>`;if(profile.role==="employee")$("#requestForm").onsubmit=submitRequest}
+if(p==="profile")c.innerHTML=`<h2>Profil Saya</h2><section class="card"><h3>${esc(profile.full_name)}</h3><p>${esc(profile.email)}</p><p class="note">${esc(profile.position||"Karyawan")} • ${esc(profile.role)}</p></section>${profile.role==="employee"?`<section class="card"><h3>Ganti Password</h3><p class="note">Masukkan password sementara atau password lama, lalu buat password baru yang hanya kamu ketahui.</p><form id="changePasswordForm"><div class="field"><label>PASSWORD LAMA / SEMENTARA</label><input id="currentPassword" type="password" autocomplete="current-password" required></div><div class="field"><label>PASSWORD BARU</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Minimal 8 karakter"></div><div class="field"><label>KONFIRMASI PASSWORD BARU</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Ulangi password baru"></div><button class="primary" id="changePasswordBtn">Simpan Password Baru</button><p id="changePasswordMsg" class="note" aria-live="polite"></p></form></section>`:""}<section class="card"><button class="danger" style="width:100%" onclick="logout()">Keluar</button></section>`;if(p==="profile"&&profile.role==="employee")$("#changePasswordForm").onsubmit=changeOwnPassword;
+}
+async function changeOwnPassword(e){
+ e.preventDefault();
+ const button=$("#changePasswordBtn"), msg=$("#changePasswordMsg");
+ const currentPassword=$("#currentPassword").value;
+ const newPassword=$("#newPassword").value;
+ const confirmPassword=$("#confirmPassword").value;
+ msg.className="note";msg.textContent="";
+ if(newPassword.length<8){msg.className="error";msg.textContent="Password baru minimal 8 karakter.";return}
+ if(newPassword!==confirmPassword){msg.className="error";msg.textContent="Konfirmasi password baru tidak sama.";return}
+ if(newPassword===currentPassword){msg.className="error";msg.textContent="Password baru harus berbeda dari password lama.";return}
+ button.disabled=true;button.textContent="Menyimpan...";
+ try{
+  const {data:loginData,error:loginError}=await sb.auth.signInWithPassword({email:authUser.email,password:currentPassword});
+  if(loginError)throw new Error("Password lama/s sementara tidak benar. Periksa kembali.");
+  if(!loginData?.user||loginData.user.id!==authUser.id)throw new Error("Verifikasi akun gagal. Silakan login ulang.");
+  const {data,error}=await sb.auth.updateUser({password:newPassword});
+  if(error)throw error;
+  if(data?.user)authUser=data.user;
+  e.target.reset();
+  msg.className="success";msg.textContent="Password berhasil diganti. Gunakan password baru untuk login berikutnya.";
+ }catch(err){
+  msg.className="error";msg.textContent=err.message||"Gagal mengganti password.";
+ }finally{
+  button.disabled=false;button.textContent="Simpan Password Baru";
+ }
+}
+function recordRow(x){return `<div class="row"><div><b>${esc(x.kind)}</b><div class="note">${new Date(x.created_at).toLocaleString("id-ID")}</div></div><span class="pill">${x.distance_m} m</span></div>`}
+function status(s){return `<span class="pill ${s==="Menunggu"?"wait":s==="Ditolak"?"no":""}">${esc(s)}</span>`}
+function tick(){let e=$("#clock");if(e){e.textContent=new Date().toLocaleTimeString("id-ID");setTimeout(tick,1000)}}
+function makeTemporaryPassword(){const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";const bytes=new Uint8Array(18);crypto.getRandomValues(bytes);let out="";for(let i=0;i<bytes.length;i++)out+=chars[bytes[i]%chars.length];return "Fk-"+out+"9a!"}
+function exportNewAccounts(){if(!newAccountExports.length)return alert("Belum ada akun baru untuk diekspor.");if(!window.XLSX)return alert("Library Excel belum termuat. Periksa koneksi lalu muat ulang halaman.");const rows=newAccountExports.map((x,i)=>({"No":i+1,"Nama":x.full_name,"Email Login":x.email,"Jabatan":x.position,"Password Sementara":x.password,"Dibuat":x.created_at}));const ws=XLSX.utils.json_to_sheet(rows);ws["!cols"]=[{wch:6},{wch:25},{wch:32},{wch:20},{wch:28},{wch:22}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Akun Karyawan");XLSX.writeFile(wb,"Rekap-Akun-Karyawan-"+today()+".xlsx")}
+async function createEmployee(e){e.preventDefault();const b=e.submitter;b.disabled=true;const msg=$("#empMsg");msg.textContent="Membuat akun dan password sementara...";try{const password=makeTemporaryPassword();const payload={full_name:$("#empName").value.trim(),email:$("#empEmail").value.trim(),position:$("#empPosition").value.trim(),password};const {data,error}=await sb.functions.invoke("create-employee",{body:payload});if(error)throw error;if(data?.error)throw new Error(data.error);newAccountExports.push({...payload,created_at:new Date().toLocaleString("id-ID")});msg.textContent="Akun berhasil dibuat. Tekan tombol Excel untuk mengunduh data login.";e.target.reset();$("#empPosition").value="Karyawan";render("employees")}catch(err){msg.textContent=err.message||"Gagal membuat akun."}finally{b.disabled=false}}
+
+async function setEmployeeActive(userId,active){
+ const employee=employeeProfiles.find(x=>x.id===userId);
+ if(!employee)return alert("Data karyawan tidak ditemukan. Muat ulang halaman.");
+ const action=active?"mengaktifkan":"menonaktifkan";
+ if(!confirm(`Yakin ${action} akun ${employee.full_name||employee.email}?\n\nRiwayat presensi tidak akan dihapus.`))return;
+ try{
+  const {data:{session},error:sessionError}=await sb.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!session?.access_token)throw new Error("Sesi Admin tidak ditemukan. Silakan login ulang.");
+  const {data,error}=await sb.functions.invoke("manage-employee-status",{
+   body:{user_id:userId,active},
+   headers:{Authorization:`Bearer ${session.access_token}`}
+  });
+  if(error)throw error;
+  if(data?.error)throw new Error(data.error);
+  alert(active?"Akun berhasil diaktifkan.":"Akun berhasil dinonaktifkan. Riwayat presensi tetap tersimpan.");
+  await refresh();
+ }catch(err){alert(err.message||"Gagal mengubah status akun.");}
+}
+
+
+async function deleteEmployeePermanently(userId){
+ const employee=employeeProfiles.find(x=>x.id===userId);
+ if(!employee)return alert("Data karyawan tidak ditemukan. Muat ulang halaman.");
+ if(employee.is_active!==false)return alert("Hanya karyawan nonaktif yang dapat dihapus permanen.");
+ const name=employee.full_name||employee.email||"karyawan ini";
+ if(!confirm(`HAPUS PERMANEN ${name}?\n\nAkun login, profil, seluruh riwayat absensi, foto selfie, dan pengajuan akan dihapus. Tindakan ini tidak dapat dibatalkan.`))return;
+ try{
+  const {data:{session},error:sessionError}=await sb.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!session?.access_token)throw new Error("Sesi Admin tidak ditemukan. Silakan login ulang.");
+  const {data,error}=await sb.functions.invoke("delete-employee-permanently",{
+   body:{user_id:userId},
+   headers:{Authorization:`Bearer ${session.access_token}`}
+  });
+  if(error)throw error;
+  if(data?.error)throw new Error(data.error);
+  alert(`Data ${name} berhasil dihapus permanen.`);
+  await refresh();
+ }catch(err){
+  alert("Penghapusan gagal: "+(err.message||"Terjadi kesalahan.")+"\nPeriksa log Edge Function di Supabase sebelum mencoba lagi.");
+ }
+}
+
+async function resetEmployeePassword(userId){
+ const employee=employeeProfiles.find(x=>x.id===userId);
+ if(!employee)return alert("Data karyawan tidak ditemukan. Muat ulang halaman.");
+ const fullName=employee.full_name||"Karyawan", email=employee.email||"";
+ if(!confirm(`Reset password untuk ${fullName} (${email})?\n\nPassword lama tidak bisa dilihat kembali. Sistem akan membuat password sementara baru.`)) return;
+
+ const button=[...document.querySelectorAll("button")].find(b=>b.getAttribute("onclick")===`resetEmployeePassword('${userId}')`);
+ if(button){button.disabled=true;button.textContent="Memproses...";}
+ try{
+  const {data:{session},error:sessionError}=await sb.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!session?.access_token)throw new Error("Sesi Admin tidak ditemukan. Silakan keluar lalu login kembali.");
+
+  const {data,error}=await sb.functions.invoke("reset-empolyee-password",{
+   body:{user_id:userId},
+   headers:{Authorization:`Bearer ${session.access_token}`}
+  });
+
+  if(error){
+   let detail=error.message||"Function gagal dipanggil.";
+   try{
+    const response=error.context;
+    if(response && typeof response.clone==="function"){
+     const body=await response.clone().json();
+     detail=body.error||body.message||body.msg||detail;
+    }
+   }catch(_){}
+   throw new Error(detail);
+  }
+  if(data?.error)throw new Error(data.error);
+  if(data?.success===false)throw new Error(data.message||"Server menolak proses reset.");
+
+  const temp=data?.temporary_password||data?.temp_password||data?.password;
+  if(!temp)throw new Error("Function berhasil dipanggil, tetapi respons tidak berisi password sementara. Periksa format respons function di Supabase.");
+
+  $("#modal").classList.remove("hidden");
+  $("#sheet").innerHTML=`<h3>Password sementara berhasil dibuat</h3><p class="note">Untuk ${esc(fullName)} · ${esc(email)}</p><div class="field"><label>PASSWORD SEMENTARA</label><input id="tempPasswordOutput" type="text" readonly></div><button class="primary" onclick="GenCopyTempPassword()">Salin password</button><p class="note">Berikan password ini langsung kepada karyawan melalui saluran pribadi. Password hanya ditampilkan sekarang. Minta karyawan menggantinya setelah berhasil login.</p><button class="secondary" style="width:100%" onclick="closeModal()">Tutup</button>`;
+  $("#tempPasswordOutput").value=temp;
+  window.currentTemporaryPassword=temp;
+ }catch(err){
+  alert("Reset password gagal:\n"+(err.message||"Kesalahan tidak diketahui."));
+ }finally{
+  if(button){button.disabled=false;button.textContent="Reset sandi";}
+ }
+}
+function GenCopyTempPassword(){
+ const value=window.currentTemporaryPassword||$("#tempPasswordOutput")?.value||"";
+ if(!value)return;
+ if(navigator.clipboard?.writeText){navigator.clipboard.writeText(value).then(()=>alert("Password sementara disalin."),()=>{const el=$("#tempPasswordOutput");el.select();document.execCommand("copy");alert("Password sementara disalin.")})}
+ else{const el=$("#tempPasswordOutput");el.select();document.execCommand("copy");alert("Password sementara disalin.")}
+}
+
+function useCurrentLocation(){if(!navigator.geolocation)return alert("GPS tidak tersedia.");navigator.geolocation.getCurrentPosition(p=>{$("#lat").value=p.coords.latitude;$("#lng").value=p.coords.longitude},e=>alert("Lokasi gagal: "+e.message),{enableHighAccuracy:true,timeout:15000})}
+async function saveOffice(e){e.preventDefault();let v={office_name:$("#officeName").value.trim(),latitude:Number($("#lat").value),longitude:Number($("#lng").value),radius_m:Number($("#radius").value),updated_at:new Date().toISOString()};try{let q=office?await sb.from("office_settings").update(v).eq("id",office.id):await sb.from("office_settings").insert(v);if(q.error)throw q.error;$("#officeMsg").textContent="Pengaturan lokasi tersimpan.";await refresh()}catch(err){$("#officeMsg").textContent=err.message}}
+function distance(a,b,c,d){let R=6371000,toRad=x=>x*Math.PI/180,dl=toRad(c-a),dn=toRad(d-b);let z=Math.sin(dl/2)**2+Math.cos(toRad(a))*Math.cos(toRad(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(z))}
+async function openAttendance(kind){if(!office)return alert("Admin belum mengatur lokasi kantor.");photoBlob=null;loc=null;$("#modal").classList.remove("hidden");$("#sheet").innerHTML=`<h3>Presensi ${kind}</h3><p class="note">Pastikan wajah terlihat di kamera dan izinkan akses lokasi. Saat tombol ditekan, sistem otomatis mengambil selfie, GPS, lalu mengirim presensi.</p><video id="video" autoplay playsinline muted style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;background:#111"></video><canvas id="canvas" class="hidden"></canvas><div id="photoState" class="note">Kamera sedang disiapkan...</div><div id="locState" class="note">Sedang mengambil lokasi GPS...</div><button id="sendAtt" class="primary" style="width:100%;margin-top:14px" onclick="captureAndSend('${kind}')">Ambil Selfie + GPS & Kirim Presensi</button><button class="danger" style="width:100%;margin-top:8px" onclick="closeModal()">Batal</button>`;try{await startCamera();$("#photoState").textContent="Kamera siap. Posisikan wajah di tengah."}catch(e){$("#photoState").textContent="Kamera belum aktif: "+(e.message||e)}getLocation()}
+async function startCamera(){if(!navigator.mediaDevices?.getUserMedia)throw new Error("Kamera butuh HTTPS dan izin browser.");if(stream)return;stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});let v=$("#video");v.srcObject=stream;await v.play();if(!v.videoWidth)await new Promise((resolve,reject)=>{v.onloadedmetadata=resolve;setTimeout(()=>reject(new Error("Kamera belum siap. Coba tekan tombol sekali lagi.")),8000)})}
+function getLocation(){if(!navigator.geolocation){if($("#locState"))$("#locState").textContent="GPS tidak tersedia di browser ini.";return}navigator.geolocation.getCurrentPosition(p=>{let d=distance(p.coords.latitude,p.coords.longitude,office.latitude,office.longitude);loc={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:Math.round(p.coords.accuracy),distance:Math.round(d)};let s=$("#locState");if(s){s.textContent=`Lokasi GPS siap: ${loc.distance} m dari kantor (radius ${office.radius_m} m).`;if(d>office.radius_m)s.textContent+=" Di luar radius kantor."}},e=>{let s=$("#locState");if(s)s.textContent="GPS belum berhasil: "+e.message+" — tekan tombol presensi untuk mencoba lagi."},{enableHighAccuracy:true,timeout:20000,maximumAge:0})}
+function getLocationAsync(){return new Promise((resolve,reject)=>{if(!navigator.geolocation)return reject(new Error("GPS tidak tersedia."));navigator.geolocation.getCurrentPosition(p=>{let d=distance(p.coords.latitude,p.coords.longitude,office.latitude,office.longitude);loc={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:Math.round(p.coords.accuracy),distance:Math.round(d)};let s=$("#locState");if(s)s.textContent=`Lokasi GPS siap: ${loc.distance} m dari kantor (radius ${office.radius_m} m).`;resolve(loc)},e=>reject(new Error("Gagal mengambil GPS: "+e.message)),{enableHighAccuracy:true,timeout:20000,maximumAge:0})})}
+async function captureAndSend(kind){let b=$("#sendAtt");b.disabled=true;b.textContent="Mengambil selfie dan GPS...";try{if(!stream)await startCamera();let v=$("#video"),c=$("#canvas");if(!v?.videoWidth)throw new Error("Kamera belum siap. Izinkan akses kamera lalu coba lagi.");if(!loc)await getLocationAsync();if(loc.distance>office.radius_m)throw new Error(`Kamu berada ${loc.distance} m dari kantor, melewati radius ${office.radius_m} m.`);c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);photoBlob=await new Promise((resolve,reject)=>c.toBlob(x=>x?resolve(x):reject(new Error("Gagal mengambil selfie.")),"image/jpeg",.8));$("#photoState").textContent="Selfie berhasil diambil.";b.textContent="Mengirim presensi...";await sendAttendance(kind)}catch(e){alert(e.message||"Presensi gagal.");b.disabled=false;b.textContent="Ambil Selfie + GPS & Kirim Presensi"}}
+async function sendAttendance(kind){let b=$("#sendAtt");b.disabled=true;try{if(!photoBlob||!loc||loc.distance>office.radius_m)throw new Error("Selfie dan lokasi dalam radius wajib tersedia.");let path=`${authUser.id}/${Date.now()}-${kind.toLowerCase()}.jpg`;let up=await sb.storage.from("attendance-selfies").upload(path,photoBlob,{contentType:"image/jpeg",upsert:false});if(up.error)throw up.error;let rpc=await sb.rpc("record_attendance",{p_kind:kind,p_lat:loc.lat,p_lng:loc.lng,p_photo_path:path,p_accuracy:loc.accuracy});if(rpc.error){await sb.storage.from("attendance-selfies").remove([path]);throw rpc.error}closeModal();await refresh();alert(`Presensi ${kind} berhasil tersimpan.`)}catch(e){alert(e.message||"Presensi gagal.");b.disabled=false;b.textContent="Coba Kirim Presensi Lagi"}}
+function closeModal(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("#modal").classList.add("hidden")}
+async function submitRequest(e){e.preventDefault();try{let q=await sb.from("requests").insert({user_id:authUser.id,kind:$("#reqKind").value,request_date:$("#reqDate").value,description:$("#reqDesc").value.trim()});if(q.error)throw q.error;await refresh();alert("Pengajuan terkirim.")}catch(err){alert(err.message)}}
+async function decide(id,statusValue){let q=await sb.from("requests").update({status:statusValue}).eq("id",id);if(q.error)return alert(q.error.message);await refresh()}
+function downloadCSV(){
+ const rows=[
+  ["No","Tanggal","Jam","Nama Karyawan","Email","Jabatan","Jenis Presensi","Jarak (meter)"],
+  ...[...records].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).map((x,i)=>{
+   const person=profileDirectory[x.user_id]||{};
+   const dt=new Date(x.created_at);
+   return [
+    i+1,
+    dt.toLocaleDateString("id-ID"),
+    dt.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"}),
+    person.full_name||"Profil tidak ditemukan",
+    person.email||"",
+    person.position||"Karyawan",
+    x.kind||"",
+    x.distance_m??""
+   ];
+  })
+ ];
+ const csv=rows.map(row=>row.map(value=>{
+   const text=String(value??"");
+   return '"'+text.replaceAll('"','""')+'"';
+ }).join(";")).join("\r\n");
+ const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="Rekap-Presensi-"+today()+".csv";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+async function logout(){closeModal();await sb.auth.signOut();authUser=null;profile=null;$("#app").classList.add("hidden");$("#loginPage").classList.remove("hidden");$("#password").value=""}
+</script></body></html>
